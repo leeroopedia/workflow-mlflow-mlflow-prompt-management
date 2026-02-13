@@ -1,0 +1,26 @@
+# ──────────────────────────────────────────────
+# Chat-style Prompt Configuration Example
+# ──────────────────────────────────────────────
+
+tracking_uri: "http://localhost:5000"
+
+prompt_name: "chat_assistant"
+commit_message: "Chat-style assistant prompt with system and user messages"
+
+# Chat template — list of messages with role and content
+template:
+  - role: "system"
+    content: "You are a {{persona}} assistant. Always respond in {{language}}."
+  - role: "user"
+    content: "{{user_message}}"
+
+tags:
+  team: "ml-platform"
+  use_case: "conversational_ai"
+  format: "chat"
+
+model_config:
+  model_name: "gpt-4o"
+  temperature: 0.8
+  max_tokens: 2048
+  top_p: 0.95

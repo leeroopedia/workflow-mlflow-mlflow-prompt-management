@@ -1,0 +1,37 @@
+# ──────────────────────────────────────────────
+# Prompt Management - Default Configuration
+# ──────────────────────────────────────────────
+
+# MLflow tracking server URI
+tracking_uri: "http://localhost:5000"
+
+# Prompt identity
+prompt_name: "qa_assistant"
+commit_message: "Initial version of the QA assistant prompt"
+
+# Template — use {{variable}} for dynamic content
+template: |
+  You are an expert {{domain}} assistant.
+  Answer the following question clearly and concisely.
+
+  Question: {{question}}
+
+# Tags for organization and search
+tags:
+  team: "ml-platform"
+  use_case: "question_answering"
+
+# Model configuration tied to this prompt version
+model_config:
+  model_name: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 1024
+
+# Alias mappings  (alias_name: version_number)
+# Uncomment after the first version is registered:
+# aliases:
+#   production: 1
+#   staging: 1
+
+# Cache TTL for loading prompts in production (seconds)
+# cache_ttl_seconds: 300
